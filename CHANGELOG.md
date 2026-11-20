@@ -17,6 +17,8 @@
 * `IInventoryStackSlot<T>` and `InventoryStackSlot<T>`
   * `TryGet(out T[] items)` to retrieve all items without throwing when the slot is empty
   * `CanGet(int amount)` to check whether the slot contains enough items to retrieve
+* `IInventoryLazyStackSlot<T>` and `InventoryLazyStackSlot<T>`
+  * `TryGet(out T[] items)` to retrieve all items without throwing when the slot is empty
 
 ## What's Changed
 * Improve `Inventory<T>` retrieval methods to consider only matching, retrievable slots and centralize retrieval processing
