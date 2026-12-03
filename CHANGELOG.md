@@ -9,6 +9,8 @@
 * `IStackInventory<T>` and `StackInventory<T>`
   * `CanGet(int index, int amount = 1)` to check whether items can be retrieved from a stack; `amount` defaults to 1
   * `TryGet(int index, out T[] items)`, `TryGet(int index, int amount, out T[] items)`, and `TryGet(T item, int amount, out T[] items)` to retrieve items without throwing when the requested items are unavailable
+* `ILazyStackInventory<T>` and `LazyStackInventory<T>`
+  * `TryGet(int index, out T[] items)`, `TryGet(int index, int amount, out T[] items)` and `TryGet(T item, int amount, out T[] items)` to retrieve items without throwing when the requested items are unavailable
 
 ### Slots
 * `IInventorySlot<T>` and `InventorySlot<T>`
@@ -20,8 +22,6 @@
 * `IInventoryLazyStackSlot<T>` and `InventoryLazyStackSlot<T>`
   * `TryGet(out T[] items)` to retrieve all items without throwing when the slot is empty
   * `TryGet(int amount, out T[] items)` to retrieve an amount of items without throwing when the slot contains fewer items than requested
-* `ILazyStackInventory<T>` and `LazyStackInventory<T>`
-  * `TryGet(int index, out T[] items)`, `TryGet(int index, int amount, out T[] items)` and `TryGet(T item, int amount, out T[] items)` to retrieve items without throwing when the requested items are unavailable
 
 ## What's Changed
 * Improve `Inventory<T>` retrieval methods to consider only matching, retrievable slots and centralize retrieval processing
