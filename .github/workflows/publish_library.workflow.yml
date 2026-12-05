@@ -40,7 +40,6 @@ jobs:
           artifact-folder: "${{ env.RELEASE_OUTPUT_DIR }}"
   
   publish-nuget:
-    if: false
     name: "Publish on NuGet"
     runs-on: ubuntu-latest
     needs: build
