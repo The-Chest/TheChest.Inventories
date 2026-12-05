@@ -6,3 +6,4 @@
 
 ## Docs
 - For changelogs, refer to `skills/changelog-write/SKILL.md`.
+- For XML documentation, refer to `skills/xml-documentation/SKILL.md`.
