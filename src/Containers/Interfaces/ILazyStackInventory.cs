@@ -85,7 +85,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// <param name="index">The zero-based index of the slot.</param>
         /// <param name="amount">The desired amount of items to retrieve. Defaults to 1.</param>
         /// <returns><see langword="true"/> if the slot contains at least the requested amount; otherwise, <see langword="false"/>.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="index"/> is outside the inventory or <paramref name="amount"/> is zero or smaller.</exception>
         bool CanGet(int index, int amount = 1);
         /// <summary>
         /// Determines whether the inventory contains the requested amount of the specified item.
@@ -93,8 +92,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// <param name="item">The item to retrieve.</param>
         /// <param name="amount">The desired amount of items to retrieve. Defaults to 1.</param>
         /// <returns><see langword="true"/> if the inventory contains at least the requested amount; otherwise, <see langword="false"/>.</returns>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/>.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller.</exception>
         bool CanGet(T item, int amount = 1);
         #endregion
 

@@ -58,6 +58,7 @@ namespace TheChest.Inventories.Containers
 
         #region CanGet
         /// <inheritdoc/>
+        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="index"/> is outside the inventory or <paramref name="amount"/> is zero or smaller.</exception>
         public virtual bool CanGet(int index, int amount = 1)
         {
             if (index < 0 || index >= this.Size)
@@ -69,6 +70,8 @@ namespace TheChest.Inventories.Containers
         }
 
         /// <inheritdoc/>
+        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller.</exception>
         public virtual bool CanGet(T item, int amount = 1)
         {
             if (item.IsNull())

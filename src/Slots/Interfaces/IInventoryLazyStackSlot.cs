@@ -66,7 +66,6 @@ namespace TheChest.Inventories.Slots.Interfaces
         /// </summary>
         /// <param name="amount">The desired amount of items to retrieve. Defaults to 1.</param>
         /// <returns><see langword="true"/> if the slot contains at least the requested amount; otherwise, <see langword="false"/>.</returns>
-        /// <exception cref="System.ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller.</exception>
         bool CanGet(int amount = 1);
         /// <summary>
         /// Gets an amount of items from the slot
@@ -91,7 +90,6 @@ namespace TheChest.Inventories.Slots.Interfaces
         /// <param name="amount">The desired amount of items to retrieve.</param>
         /// <param name="items">When this method returns, contains the items retrieved from the slot.</param>
         /// <returns><see langword="true"/> if the requested amount was retrieved; otherwise, <see langword="false"/>.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller.</exception>
         bool TryGet(int amount, out T[] items);
         #endregion
     }
