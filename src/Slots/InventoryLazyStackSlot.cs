@@ -244,6 +244,15 @@ namespace TheChest.Inventories.Slots
             return this.GetContent(amount);
         }
         /// <inheritdoc/>
+        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller.</exception>
+        public virtual bool CanGet(int amount = 1)
+        {
+            if (amount <= 0)
+                throw new ArgumentOutOfRangeException(nameof(amount));
+
+            return this.Amount >= amount;
+        }
+        /// <inheritdoc/>
         public virtual T[] GetAll()
         {
             return this.GetContent(this.Amount);

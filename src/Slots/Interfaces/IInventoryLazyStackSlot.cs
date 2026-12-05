@@ -62,6 +62,13 @@ namespace TheChest.Inventories.Slots.Interfaces
 
         #region Get
         /// <summary>
+        /// Determines whether the slot contains the requested amount of items.
+        /// </summary>
+        /// <param name="amount">The desired amount of items to retrieve. Defaults to 1.</param>
+        /// <returns><see langword="true"/> if the slot contains at least the requested amount; otherwise, <see langword="false"/>.</returns>
+        /// <exception cref="System.ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller.</exception>
+        bool CanGet(int amount = 1);
+        /// <summary>
         /// Gets an amount of items from the slot
         /// </summary>
         /// <param name="amount">Desired amount to be returned</param>
