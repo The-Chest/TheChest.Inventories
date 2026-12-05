@@ -56,6 +56,43 @@ namespace TheChest.Inventories.Containers
             return items;
         }
 
+        #region CanGet
+        /// <inheritdoc/>
+        public virtual bool CanGet(int index, int amount = 1)
+        {
+            if (index < 0 || index >= this.Size)
+                throw new ArgumentOutOfRangeException(nameof(index));
+            if (amount <= 0)
+                throw new ArgumentOutOfRangeException(nameof(amount));
+
+            return this.slots[index].CanGet(amount);
+        }
+
+        /// <inheritdoc/>
+        public virtual bool CanGet(T item, int amount = 1)
+        {
+            if (item.IsNull())
+                throw new ArgumentNullException(nameof(item));
+            if (amount <= 0)
+                throw new ArgumentOutOfRangeException(nameof(amount));
+
+            var remainingAmount = amount;
+            for (int index = 0; index < this.Size; index++)
+            {
+                var slot = this.slots[index];
+                if (!slot.Contains(item) || !slot.CanGet())
+                    continue;
+
+                if (slot.Amount >= remainingAmount)
+                    return true;
+
+                remainingAmount -= slot.Amount;
+            }
+
+            return false;
+        }
+        #endregion
+
         #region TryGet
         /// <inheritdoc/>
         public virtual bool TryGet(int index, out T[] items)
