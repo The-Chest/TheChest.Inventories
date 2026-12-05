@@ -9,6 +9,9 @@
 * `IStackInventory<T>` and `StackInventory<T>`
   * `CanGet(int index, int amount = 1)` to check whether items can be retrieved from a stack; `amount` defaults to 1
   * `TryGet(int index, out T[] items)`, `TryGet(int index, int amount, out T[] items)`, and `TryGet(T item, int amount, out T[] items)` to retrieve items without throwing when the requested items are unavailable
+* `ILazyStackInventory<T>` and `LazyStackInventory<T>`
+  * `TryGet(int index, out T[] items)`, `TryGet(int index, int amount, out T[] items)` and `TryGet(T item, int amount, out T[] items)` to retrieve items without throwing when the requested items are unavailable
+  * `CanGet(int index, int amount = 1)` and `CanGet(T item, int amount = 1)` to check whether items can be retrieved;
 
 ### Slots
 * `IInventorySlot<T>` and `InventorySlot<T>`
@@ -17,6 +20,10 @@
 * `IInventoryStackSlot<T>` and `InventoryStackSlot<T>`
   * `TryGet(out T[] items)` to retrieve all items without throwing when the slot is empty
   * `CanGet(int amount)` to check whether the slot contains enough items to retrieve
+* `IInventoryLazyStackSlot<T>` and `InventoryLazyStackSlot<T>`
+  * `TryGet(out T[] items)` to retrieve all items without throwing when the slot is empty
+  * `TryGet(int amount, out T[] items)` to retrieve an amount of items without throwing when the slot contains fewer items than requested
+  * `CanGet(int amount = 1)` to check whether the slot contains enough items to retrieve
 
 ## What's Changed
 * Improve `Inventory<T>` retrieval methods to consider only matching, retrievable slots and centralize retrieval processing
@@ -39,6 +46,7 @@
 * Slot removing methods using `System.Reflection` for value type checking and setting content to null
   * Changes in `TheChest.Core` are needed to improve a way to set the content
 * No idea about how is the code performance...
+* TryGet for `StackInventory` and `LazyStackInventory` seems not be necessary due to the fact that the methods `Get` returns an empty array when the slot is empty, but it might be good to have a `CanGet` method to check whether items can be retrieved
 * Replace methods can throw `InvalidOperationException` when the slot is empty; the project needs a `TryReplace` method to avoid throwing exceptions in some cases
 * Some validations are duplicated through slots and inventories classes
     * The public methods from slots will still have the validations while new methods with no validations will be added (internal only)

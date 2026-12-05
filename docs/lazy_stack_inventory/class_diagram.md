@@ -53,6 +53,11 @@ namespace TheChest.Inventories.Containers {
         + T[] Get(int index, int amount)
         + T[] GetAll(T item)
         + T[] GetAll(int index)
+        + bool TryGet(int index, out T[] items)
+        + bool TryGet(int index, int amount, out T[] items)
+        + bool TryGet(T item, int amount, out T[] items)
+        + bool CanGet(int index, int amount = 1)
+        + bool CanGet(T item, int amount = 1)
 
         + int Count(T item)
 
@@ -80,8 +85,11 @@ namespace TheChest.Inventories.Slots.Interfaces {
         + bool TryReplace(T item, int amount, out T[] oldItems)
         + T[] Replace(T item, int amount = 1)
         
+        + bool CanGet(int amount = 1)
         + T[] Get(int amount = 1)
         + T[] GetAll()
+        + bool TryGet(out T[] items)
+        + bool TryGet(int amount, out T[] items)
     }
 }
 <<interface>> IInventoryLazyStackSlot
@@ -98,9 +106,14 @@ namespace TheChest.Inventories.Containers.Interfaces {
         + T[] Get(T item, int amount)
         + T[] GetAll(T item)
         + int Count(T item)
+        + bool TryGet(int index, out T[] items)
+        + bool TryGet(int index, int amount, out T[] items)
+        + bool TryGet(T item, int amount, out T[] items)
         
         + T[] Get(int index, int amount)
         + T[] GetAll(int index)
+        + bool CanGet(int index, int amount = 1)
+        + bool CanGet(T item, int amount = 1)
         
         + bool CanAdd(T item)
         + bool CanAdd(T item, int amount)
@@ -160,6 +173,8 @@ namespace TheChest.Inventories {
 
         + T[] Get(int amount = 1)
         + T[] GetAll()
+        + bool TryGet(out T[] items)
+        + bool TryGet(int amount, out T[] items)
         + bool Contains(T item)
     }
     class InventoryLazyStackSlot~T~ {
@@ -183,6 +198,8 @@ namespace TheChest.Inventories {
         ~ T[] GetContent(int requestedAmount)
         + T[] Get(int amount = 1)
         + T[] GetAll()
+        + bool TryGet(out T[] items)
+        + bool TryGet(int amount, out T[] items)
     }
 }
 <<interface>> IInventoryLazyStackSlot
