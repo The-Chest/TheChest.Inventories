@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using TheChest.Core.Containers;
 using TheChest.Inventories.Containers.Events;
 using TheChest.Inventories.Containers.Exceptions;
@@ -86,7 +87,7 @@ namespace TheChest.Inventories.Containers
             var indexes = new List<int>();
             for (int i = 0; i < this.Size; i++)
             {
-                if (this.slots[i].Contains(item))
+                if (this.ContainsItem(i, item))
                 {
                     indexes.Add(i);
                 }
@@ -123,7 +124,7 @@ namespace TheChest.Inventories.Containers
 
             for (int index = 0; index < this.Size; index++)
             {
-                if (this.slots[index].Contains(item))
+                if (this.ContainsItem(index, item))
                 {
                     return this.GetItem(index);
                 }
@@ -147,7 +148,7 @@ namespace TheChest.Inventories.Containers
             var indexes = new List<int>();
             for (int i = 0; i < this.Size; i++)
             {
-                if (!this.slots[i].Contains(item) || !this.slots[i].CanGet())
+                if (!this.ContainsItem(i, item) || !this.slots[i].CanGet())
                     continue;
 
                 indexes.Add(i);
@@ -190,7 +191,7 @@ namespace TheChest.Inventories.Containers
             var indexes = new List<int>();
             for (int i = 0; i < this.Size; i++)
             {
-                if (!this.slots[i].Contains(item) || !this.slots[i].CanGet())
+                if (!this.ContainsItem(i, item) || !this.slots[i].CanGet())
                     continue;
 
                 indexes.Add(i);
@@ -228,7 +229,7 @@ namespace TheChest.Inventories.Containers
 
             for (int i = 0; i < this.Size; i++)
             {
-                if (this.slots[i].Contains(item))
+                if (this.ContainsItem(i, item))
                 {
                     count++;
                     if (count == amount)

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using TheChest.Inventories.Containers.Events.Stack;
 using TheChest.Inventories.Containers.Exceptions;
 using TheChest.Inventories.Containers.Interfaces;

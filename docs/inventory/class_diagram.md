@@ -104,6 +104,7 @@ direction TB
 			+ bool CanGet(T item, int amount)
 
 	        + int Count(T item)
+			- ContainsItem(int index, T item)
 
 	        + bool CanReplace(T item, int index)
 			+ bool TryReplace(T item, int index, out T oldItem)

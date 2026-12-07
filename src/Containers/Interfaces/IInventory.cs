@@ -88,6 +88,7 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// </summary>
         /// <param name="item">Item to be search</param>
         /// <returns>The current amount of the <paramref name="item"/> in the Inventory</returns>
+        [Obsolete("Use the Count() extension method from IEnumerable<T> instead.")]
         int Count(T item);
         #endregion
 

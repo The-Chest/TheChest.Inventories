@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using NUnit.Framework;
 
 namespace TheChest.Inventories.Tests.Containers.LazyStackInventory
@@ -76,7 +77,7 @@ namespace TheChest.Inventories.Tests.Containers.LazyStackInventory
 
             inventory.CanGet(item, stackSize + 1);
 
-            Assert.That(inventory.Count(item), Is.EqualTo(size * stackSize));
+            Assert.That(inventory.Count(slot => slot.Contains(item)), Is.EqualTo(size * stackSize));
         }
     }
 }
