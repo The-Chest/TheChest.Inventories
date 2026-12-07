@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using TheChest.Core.Containers;
 using TheChest.Inventories.Containers.Exceptions;
 using TheChest.Inventories.Containers.Interfaces;
@@ -75,6 +76,12 @@ namespace TheChest.Inventories.Containers
             this.slots = slots ?? throw new ArgumentNullException(nameof(slots));
         }
 
+        private bool ContainsItem(int index, T item)
+        {
+            var slot = this.slots[index];
+            return slot.Any(slotItems => slotItems.Contains(item));
+        }
+
         /// <inheritdoc/>
         /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
         public virtual int Count(T item)
@@ -85,7 +92,7 @@ namespace TheChest.Inventories.Containers
             var count = 0;
             for (int i = 0; i < this.Size; i++)
             {
-                if (this.slots[i].Contains(item))
+                if (this.ContainsItem(i, item))
                 {
                     count++;
                 }
