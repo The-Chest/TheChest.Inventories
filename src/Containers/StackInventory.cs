@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using TheChest.Core.Containers;
 using TheChest.Inventories.Containers.Exceptions;
 using TheChest.Inventories.Containers.Interfaces;

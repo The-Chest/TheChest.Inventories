@@ -95,7 +95,7 @@ namespace TheChest.Inventories.Slots
                 return false;
             if (!items.HasAllEqual())
                 return false;
-            if (!this.IsEmpty && !this.Contains(items))
+            if (!this.IsEmpty && !this.Contains(items[0]))
                 return false;
 
             this.AddItems(ref items);
@@ -123,7 +123,7 @@ namespace TheChest.Inventories.Slots
                 throw new InvalidOperationException(InventoryStackSlotErrors.FullSlot);
             if (items.Length > this.AvailableAmount)
                 throw new InvalidOperationException(InventoryStackSlotErrors.AddMoreThanAvailableAmount);
-            if (!this.IsEmpty && !this.Contains(items))
+            if (!this.IsEmpty && !this.Contains(items[0]))
                 throw new InvalidOperationException(InventoryStackSlotErrors.AddDifferentItemsFromSlot);
 
             this.AddItems(ref items);
