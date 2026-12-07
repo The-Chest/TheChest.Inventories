@@ -5,6 +5,7 @@
 
 ## What's Changed
 * Project is now using `TheChest.Core` v0.24.0
+  * Now Inventory clases can use `Linq` extension methods since they implement the `IEnumerable<T>` interface
 
 ## Known Issues
 * **The Current Architecture is not stable for the final version yet**
