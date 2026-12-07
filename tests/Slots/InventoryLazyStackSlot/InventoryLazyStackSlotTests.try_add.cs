@@ -1,7 +1,5 @@
-﻿using NUnit.Framework;
-using System;
+﻿using System;
 using TheChest.Tests.Common.Extensions.Slots;
-
 using TheChest.Tests.Common.Attributes;
 
 namespace TheChest.Inventories.Tests.Slots.InventoryLazyStackSlot

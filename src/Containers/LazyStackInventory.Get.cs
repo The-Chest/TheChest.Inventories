@@ -83,7 +83,7 @@ namespace TheChest.Inventories.Containers
             for (int index = 0; index < this.Size; index++)
             {
                 var slot = this.slots[index];
-                if (!slot.Contains(item) || !slot.CanGet())
+                if (!slot.CanGet() || !slot.First().Contains(item))
                     continue;
 
                 if (slot.Amount >= remainingAmount)
@@ -138,7 +138,7 @@ namespace TheChest.Inventories.Containers
             for (int index = 0; index < this.Size && retrievedItems.Count < amount; index++)
             {
                 var slot = this.slots[index];
-                if (!slot.Contains(item))
+                if (slot.IsEmpty || !slot.First().Contains(item))
                     continue;
 
                 slot.TryGet(amount - retrievedItems.Count, out var slotItems);
@@ -185,7 +185,8 @@ namespace TheChest.Inventories.Containers
 
             for (int index = 0; index < this.Size; index++)
             {
-                if (this.slots[index].Contains(item))
+                var slot = this.slots[index];
+                if (!slot.IsEmpty && slot.First().Contains(item))
                 {
                     return this.GetItems(index, 1).FirstOrDefault();
                 }
@@ -216,16 +217,16 @@ namespace TheChest.Inventories.Containers
             for (int index = 0; index < this.Size; index++)
             {
                 var slot = this.slots[index];
-                if (slot.Contains(item))
-                {
-                    var slotItems = slot.Get(amount);
-                    events.Add(new LazyStackInventoryGetItemEventData<T>(slotItems[0], index, slotItems.Length));
+                if (slot.IsEmpty || !slot.First().Contains(item))
+                    continue;
 
-                    items.AddRange(slotItems);
-                    amount -= slotItems.Length;
-                    if (amount == 0)
-                        break;
-                }
+                var slotItems = slot.Get(amount);
+                events.Add(new LazyStackInventoryGetItemEventData<T>(slotItems[0], index, slotItems.Length));
+
+                items.AddRange(slotItems);
+                amount -= slotItems.Length;
+                if (amount == 0)
+                    break;
             }
             if (events.Count > 0)
                 this.OnGet?.Invoke(this, new LazyStackInventoryGetEventArgs<T>(events));
@@ -274,7 +275,7 @@ namespace TheChest.Inventories.Containers
             for (int index = 0; index < this.Size; index++)
             {
                 var slot = this.slots[index];
-                if (slot.Contains(item))
+                if (!slot.IsEmpty && slot.First().Contains(item))
                 {
                     var slotItems = slot.GetAll();
                     if (slotItems.Length > 0)

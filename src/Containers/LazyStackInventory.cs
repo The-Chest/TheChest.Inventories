@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using TheChest.Core.Containers;
 using TheChest.Inventories.Containers.Interfaces;
 using TheChest.Inventories.Extensions;
@@ -57,7 +58,7 @@ namespace TheChest.Inventories.Containers
             for (int i = 0; i < this.Size; i++)
             {
                 var slot = this.slots[i];
-                if (slot.Contains(item))
+                if (!slot.IsEmpty && slot.First().Contains(item))
                 {
                     count += slot.Amount;
                 }

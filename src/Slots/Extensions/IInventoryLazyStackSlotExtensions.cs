@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using TheChest.Inventories.Extensions;
 using TheChest.Inventories.Slots.Interfaces;
 
@@ -45,7 +46,7 @@ namespace TheChest.Inventories.Slots.Extensions
                 if (!slot.CanAdd(item, toAddAmount))
                     continue;
 
-                if (slot.Contains(item))
+                if (slot.Contains(new T[1] { item }))
                 {
                     if (main.Count <= amount)
                         main.Add(index);
