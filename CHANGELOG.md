@@ -33,6 +33,9 @@
 ## What's Next
 * Add `TryReplace` methods to avoid throwing exceptions in some cases
 * Remove obsolete `Get` methods
+* Remove `Count` methods from `IInventory<T>`, `IStackInventory<T>` and `ILazyStackInventory<T>` since they are already implemented in the `IEnumerable<T>` interface
+* Remove methods without index reference (`Add` and `Get`) from Inventory classes
+* Interface Improvements
 * Event Handling Improvements
 
 **Full Changelog**: https://github.com/The-Chest/TheChest.Inventories/compare/v0.21.0...v0.22.0

@@ -216,6 +216,7 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// </summary>
         /// <param name="item">The item to de counted</param>
         /// <returns>Returns the current amount of the item in the Inventory</returns>
+        [Obsolete("Use the Count() extension method from IEnumerable<T> instead.")]
         int Count(T item);
         #endregion
 
