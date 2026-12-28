@@ -1,6 +1,9 @@
 using System;
+using System.Linq;
 using NUnit.Framework;
 using TheChest.Tests.Common.Attributes;
+using TheChest.Tests.Common.Extensions.Containers;
+using TheChest.Tests.Common.Extensions.Slots;
 
 namespace TheChest.Inventories.Tests.Containers.StackInventory
 {
@@ -55,7 +58,7 @@ namespace TheChest.Inventories.Tests.Containers.StackInventory
             var (size, stackSize) = this.GenerateRandomSizeAndStackSize();
             var item = this.itemFactory.CreateRandom();
             var inventory = this.inventoryFactory.FullContainer(size, stackSize, item);
-            var currentAmount = inventory.Count(item);
+            var currentAmount = inventory.GetSlots().Sum(slot => slot.GetContents()?.Count(slotItem => slotItem.Equals(item)) ?? 0);
 
             var result = inventory.TryGet(item, currentAmount + 1, out var items);
 
@@ -63,7 +66,7 @@ namespace TheChest.Inventories.Tests.Containers.StackInventory
             {
                 Assert.That(result, Is.False);
                 Assert.That(items, Is.Empty);
-                Assert.That(inventory.Count(item), Is.EqualTo(currentAmount));
+                Assert.That(inventory.GetSlots().Sum(slot => slot.GetContents()?.Count(slotItem => slotItem.Equals(item)) ?? 0), Is.EqualTo(currentAmount));
             });
         }
 
@@ -96,7 +99,7 @@ namespace TheChest.Inventories.Tests.Containers.StackInventory
                 Assert.That(result, Is.True);
                 Assert.That(items, Has.Length.EqualTo(amount));
                 Assert.That(items, Has.All.EqualTo(item));
-                Assert.That(inventory.Count(item), Is.EqualTo(size * stackSize - amount));
+                Assert.That(inventory.GetSlots().Sum(slot => slot.GetContents()?.Count(slotItem => slotItem.Equals(item)) ?? 0), Is.EqualTo(size * stackSize - amount));
             });
         }
 

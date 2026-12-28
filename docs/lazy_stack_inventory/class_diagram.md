@@ -59,8 +59,6 @@ namespace TheChest.Inventories.Containers {
         + bool CanGet(int index, int amount = 1)
         + bool CanGet(T item, int amount = 1)
 
-        + int Count(T item)
-
         ~ bool CanMoveItems(int origin, int target)
         + bool CanMove(int origin, int target)
         + bool TryMove(int origin, int target)
@@ -105,7 +103,6 @@ namespace TheChest.Inventories.Containers.Interfaces {
         + T? Get(T item)
         + T[] Get(T item, int amount)
         + T[] GetAll(T item)
-        + int Count(T item)
         + bool TryGet(int index, out T[] items)
         + bool TryGet(int index, int amount, out T[] items)
         + bool TryGet(T item, int amount, out T[] items)

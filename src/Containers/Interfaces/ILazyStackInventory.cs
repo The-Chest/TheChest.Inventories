@@ -210,16 +210,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         bool TryReplace(T item, int index, int amount, out T[] oldItems);
         #endregion
 
-        #region Count
-        /// <summary>
-        /// Returns the amount of an item inside the inventory
-        /// </summary>
-        /// <param name="item">The item to de counted</param>
-        /// <returns>Returns the current amount of the item in the Inventory</returns>
-        [Obsolete("Use the Count() extension method from IEnumerable<T> instead.")]
-        int Count(T item);
-        #endregion
-
         #region Clear
         /// <summary>
         /// Returns every item from the inventory

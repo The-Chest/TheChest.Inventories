@@ -43,27 +43,5 @@ namespace TheChest.Inventories.Containers
             this.slots = slots ?? throw new ArgumentNullException(nameof(slots));
         }
 
-        /// <summary>
-        /// Returns the amount of an item inside the inventory
-        /// </summary>
-        /// <param name="item">Item to be searched</param>
-        /// <returns>The amount of the <paramref name="item"/> in the Inventory </returns>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        public virtual int Count(T item)
-        {
-            if (item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            var count = 0;
-            for (int i = 0; i < this.Size; i++)
-            {
-                var slot = this.slots[i];
-                if (!slot.IsEmpty && slot.First().Contains(item))
-                {
-                    count += slot.Amount;
-                }
-            }
-            return count;
-        }
     }
 }
