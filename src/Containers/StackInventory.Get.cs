@@ -60,7 +60,7 @@ namespace TheChest.Inventories.Containers
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>
         /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        public virtual T[] Get(T item, int amount)
+        public virtual T[] Get(T item, int amount = 1)
         {
             if (amount <= 0)
                 throw new ArgumentOutOfRangeException(nameof(amount));
@@ -93,7 +93,7 @@ namespace TheChest.Inventories.Containers
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="index"/> added is bigger than Inventory Size or smaller than zero</exception>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>
-        public virtual T[] Get(int index, int amount)
+        public virtual T[] Get(int index, int amount = 1)
         {
             if (index < 0 || index >= this.Size)
                 throw new ArgumentOutOfRangeException(nameof(index));

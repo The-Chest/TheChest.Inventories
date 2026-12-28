@@ -22,14 +22,14 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// <param name="item">Item to be found</param>
         /// <param name="amount">Amount to be returned</param>
         /// <returns>An array with amount of items searched (or the max it can)</returns>
-        T[] Get(T item, int amount);
+        T[] Get(T item, int amount = 1);
         /// <summary>
         /// Gets an amount of items inside the Inventory Slot
         /// </summary>
         /// <param name="index">Index of the slot</param>
         /// <param name="amount">Amount of the item to be returned</param>
         /// <returns>An array with the amount of items inside the slot (or the max it can)</returns>
-        T[] Get(int index, int amount);
+        T[] Get(int index, int amount = 1);
 
         /// <summary>
         /// Returns all the items from the selected slot 
