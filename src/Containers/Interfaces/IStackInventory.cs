@@ -24,14 +24,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         [Obsolete("Use Get(int index, int amount) instead. This method will be removed in future versions.")]
         T Get(int index);
         /// <summary>
-        /// Search an Item from inventory
-        /// </summary>
-        /// <param name="item">The item to be searched</param>
-        /// <returns>Returns the first item found</returns>
-        [Obsolete("Use Get(T item, int amount) instead. This method will be removed in future versions.")]
-        T Get(T item);
-
-        /// <summary>
         /// Search an amount of items in the inventory
         /// </summary>
         /// <param name="item">Item to be found</param>

@@ -71,25 +71,6 @@ namespace TheChest.Inventories.Containers
         }
         /// <inheritdoc/>
         /// <remarks>
-        /// The method fires <see cref="IStackInventory{T}.OnGet"/> when the first item from the inventory that is equal to <paramref name="item"/> is retrieved.
-        /// </remarks>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        /// <exception cref="InvalidOperationException">When <paramref name="item"/> is not found in the inventory</exception>
-        public virtual T Get(T item)
-        {
-            if (item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            for (int index = 0; index < this.Size; index++)
-            {
-                if (this.slots[index].Contains(item))
-                    return this.GetItems(index)[0];
-            }
-
-            throw new InvalidOperationException(StackInventoryErrors.ItemNotFound);
-        }
-        /// <inheritdoc/>
-        /// <remarks>
         /// The method fires <see cref="IStackInventory{T}.OnGet"/> when all items in an <paramref name="amount"/> from the inventory that contains <paramref name="item"/> are retrieved.
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>
