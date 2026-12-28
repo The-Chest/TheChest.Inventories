@@ -69,7 +69,6 @@ direction TB
             + bool CanAdd(params T[] items)
             + void Add(T[] items)
 
-            + bool CanReplace(T item)
             + bool CanReplace(T[] items)
             + bool TryReplace(T[] items, out T[] oldItems)
             + T[] Replace(ref T[] items)

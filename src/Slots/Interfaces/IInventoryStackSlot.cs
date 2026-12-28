@@ -34,13 +34,6 @@ namespace TheChest.Inventories.Slots.Interfaces
         bool TryAdd(T[] items);
 
         /// <summary>
-        /// Checks if is possible to replace an item
-        /// </summary>
-        /// <param name="item">item to be checked if is possible to replace</param>
-        /// <returns>returns <see langword="true"/> if is possible to replace</returns>
-        [Obsolete("Use CanReplace(T[]) instead. This method will be removed in future versions.")]
-        bool CanReplace(T item);
-        /// <summary>
         /// Checks if is possible to replace an array of items
         /// </summary>
         /// <param name="items">array of items to be checked if is possible to replace</param>

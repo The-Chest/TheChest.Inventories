@@ -238,16 +238,6 @@ namespace TheChest.Inventories.Slots
 
             return true;
         }
-        /// <inheritdoc/>
-        /// <returns><see langword="false"/> if the param <paramref name="item"/> is <see langword="null"/></returns>
-        public virtual bool CanReplace(T item)
-        {
-            if (item.IsNull())
-                return false;
-
-            return true;
-        }
-
         /// <returns><see langword="false"/> if the array is bigger than <see cref="StackSlot{T}.MaxAmount"/>, is empty or when any of the items in <paramref name="items"/> is different from the others</returns>
         /// <inheritdoc/>
         /// <exception cref="ArgumentNullException">When any of the items in <paramref name="items"/> is <see langword="null"/></exception>"
