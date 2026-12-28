@@ -189,12 +189,11 @@ namespace TheChest.Inventories.Slots
 
         /// <summary>
         /// Gets and removes amount of items from slot.
-        /// If is bigger than <see cref="IStackSlot{T}.Amount"/> it returns the maximum amount possible.
         /// </summary>
         /// <param name="amount">Amount of items to get from slot</param>
         /// <returns>An array with the max amount possible from slot</returns>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>
-        public virtual T[] Get(int amount)
+        public virtual T[] Get(int amount = 1)
         {
             if (amount <= 0)
                 throw new ArgumentOutOfRangeException(nameof(amount));
@@ -203,17 +202,6 @@ namespace TheChest.Inventories.Slots
                 return this.GetAll();
 
             return this.GetItems(amount);
-        }
-        /// <summary>
-        /// Gets a single item from inside the slot
-        /// </summary>
-        /// <returns>an item from slot or <see langword="null"/> if <see cref="ISlot{T}.IsEmpty"/> is <see langword="true"/></returns>
-        public virtual T Get()
-        {
-            if (this.IsEmpty)
-                throw new InvalidOperationException(InventoryStackSlotErrors.EmptySlot);
-
-            return this.GetItem();
         }
         #endregion
 

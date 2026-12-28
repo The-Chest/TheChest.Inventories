@@ -9,6 +9,7 @@
 
 ## What's Removed
 * `Count(T item)` from `IInventory<T>`, `IStackInventory<T>`, `ILazyStackInventory<T>` and their implementations.
+* `Get()` from `IInventoryStackSlot<T>` and `InventoryStackSlot<T>`; use `Get(1)` or `GetAll()` instead.
 
 ### `IStackInventory<T>` and `StackInventory<T>`
 * `AddAt(T item, int index)`; use `AddAt(T[] items, int index)` instead.

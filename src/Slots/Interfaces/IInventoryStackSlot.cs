@@ -71,17 +71,11 @@ namespace TheChest.Inventories.Slots.Interfaces
         T[] Replace(T[] items);
 
         /// <summary>
-        /// Gets a single item from the slot
-        /// </summary>
-        /// <returns>an item from the slot</returns>
-        [Obsolete("Use Get(int) or GetAll() instead. This method will be removed in future versions.")]
-        T Get();
-        /// <summary>
         /// Gets an amount of items from the slot.
         /// </summary>
         /// <param name="amount">Amount of items to get</param>
         /// <returns>an array with the size of the param <paramref name="amount"/></returns>
-        T[] Get(int amount);
+        T[] Get(int amount = 1);
         /// <summary>
         /// Checks whether the slot contains enough items to retrieve the specified amount.
         /// </summary>

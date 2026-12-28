@@ -75,7 +75,6 @@ direction TB
             + T[] Replace(ref T[] items)
             + T[] Replace(ref T item)
 
-            + T Get()
             + T[] Get(int amount)
             + T[] GetAll()
             + bool CanGet(int amount)
