@@ -36,7 +36,6 @@ direction TB
 	        + bool CanAddAt(T[] items, int index)
 
             + bool TryAdd(params T[] items)
-            + void AddAt(T item, int index)
             + bool TryAddAt(T item, int index)
             + void Add(params T[] items)
             - T[] AddItems(params T[] items)
@@ -98,7 +97,6 @@ direction TB
 	        + bool CanAddAt(T[] items, int index)
 
             + bool TryAdd(params T[] items)
-            + void AddAt(T item, int index)
             + bool TryAddAt(T item, int index)
             + void Add(params T[] items)
             + void AddAt(T[] items, int index)

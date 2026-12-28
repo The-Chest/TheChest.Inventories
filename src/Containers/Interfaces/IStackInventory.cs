@@ -139,13 +139,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         bool TryAddAt(T[] items, int index);
 
         /// <summary>
-        /// Adds an item in a specific slot
-        /// </summary>
-        /// <param name="item">item to be added</param>
-        /// <param name="index">slot where the item will be added</param>
-        [Obsolete("Use AddAt(T[], int) instead. This method will be removed in future versions.")]
-        void AddAt(T item, int index);
-        /// <summary>
         /// Adds an array of items inside the inventory
         /// </summary>
         /// <param name="items">Array of item of the same type wich will be added to inventory</param>

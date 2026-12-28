@@ -8,6 +8,9 @@
   * Now Inventory clases can use `Linq` extension methods since they implement the `IEnumerable<T>` interface
 * Improvements in `Count` methods for `Inventory`, `StackInventory` and `LazyStackInventory` by using `IEnumerable<T>.Count` internally.
 
+## What's Removed
+* `AddAt(T item, int index)` from `IStackInventory<T>` and `StackInventory<T>`; use `AddAt(T[] items, int index)` instead.
+
 ## Known Issues
 * **The Current Architecture is not stable for the final version yet**
 * **Event system will need an improvement on creation/dispatch**
