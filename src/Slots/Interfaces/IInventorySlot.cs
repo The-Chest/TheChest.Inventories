@@ -15,7 +15,7 @@ namespace TheChest.Inventories.Slots.Interfaces
         /// <returns><see langword="true"/> if the item can be added; otherwise, <see langword="false"/>.</returns>
         bool CanAdd(T item);
         /// <summary>
-        /// Adds the item in the current Slot if <see cref="ISlot{T}.IsFull"/> is <see langword="false"/>
+        /// Adds the item in the current Slot
         /// </summary>
         /// <param name="item">The item to be added</param>
         void Add(T item);
