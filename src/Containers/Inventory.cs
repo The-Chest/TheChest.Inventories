@@ -82,22 +82,5 @@ namespace TheChest.Inventories.Containers
             return slot.Any(slotItems => slotItems.Contains(item));
         }
 
-        /// <inheritdoc/>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        public virtual int Count(T item)
-        {
-            if (item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            var count = 0;
-            for (int i = 0; i < this.Size; i++)
-            {
-                if (this.ContainsItem(i, item))
-                {
-                    count++;
-                }
-            }
-            return count;
-        }
     }
 }

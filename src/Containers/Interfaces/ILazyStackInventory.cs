@@ -39,26 +39,12 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// <returns><see langword="true"/> if the requested amount was retrieved; otherwise, <see langword="false"/>.</returns>
         bool TryGet(T item, int amount, out T[] items);
         /// <summary>
-        /// Gets an item from inside a slot
-        /// </summary>
-        /// <param name="index">Slot's inventory to be searched</param>
-        /// <returns>Returns the item inside <paramref name="index"/> Slot</returns>
-        [Obsolete("Use Get(int, int) instead. This method will be removed in future versions.")]
-        T Get(int index);
-        /// <summary>
         /// Returns an amount of items inside the Inventory Slot
         /// </summary>
         /// <param name="index">Index of the slot</param>
         /// <param name="amount">Amount of the item to be returned</param>
         /// <returns>Returns the amount of items inside the slot (or the max it can)</returns>
         T[] Get(int index, int amount);
-        /// <summary>
-        /// Search an Item from inventory
-        /// </summary>
-        /// <param name="item">The item to be searched</param>
-        /// <returns>Returns the first item found</returns>
-        [Obsolete("Use Get(T, int) instead. This method will be removed in future versions.")]
-        T Get(T item);
         /// <summary>
         /// Search an amount of items in the inventory
         /// </summary>
@@ -208,16 +194,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// <param name="oldItems">When this method returns <see langword="true"/>, contains the elements that were replaced.</param>
         /// <returns><see langword="true"/> if the replacement was successful; otherwise, <see langword="false"/>.</returns>
         bool TryReplace(T item, int index, int amount, out T[] oldItems);
-        #endregion
-
-        #region Count
-        /// <summary>
-        /// Returns the amount of an item inside the inventory
-        /// </summary>
-        /// <param name="item">The item to de counted</param>
-        /// <returns>Returns the current amount of the item in the Inventory</returns>
-        [Obsolete("Use the Count() extension method from IEnumerable<T> instead.")]
-        int Count(T item);
         #endregion
 
         #region Clear

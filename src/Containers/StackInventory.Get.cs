@@ -56,45 +56,11 @@ namespace TheChest.Inventories.Containers
 
         /// <inheritdoc/>
         /// <remarks>
-        /// The method fires <see cref="IStackInventory{T}.OnGet"/> when one item from <paramref name="index"/> are retrieved.
-        /// </remarks>
-        /// <exception cref="IndexOutOfRangeException">When <paramref name="index"/> added is bigger than Slot or smaller than zero</exception>
-        /// <exception cref="InvalidOperationException">When the slot at <paramref name="index"/> is empty</exception>
-        public virtual T Get(int index)
-        {
-            if (index >= this.Size || index < 0)
-                throw new ArgumentOutOfRangeException(nameof(index));
-            if (this.slots[index].IsEmpty)
-                throw new InvalidOperationException(StackInventoryErrors.EmptySlot);
-
-            return this.GetItems(index)[0];
-        }
-        /// <inheritdoc/>
-        /// <remarks>
-        /// The method fires <see cref="IStackInventory{T}.OnGet"/> when the first item from the inventory that is equal to <paramref name="item"/> is retrieved.
-        /// </remarks>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        /// <exception cref="InvalidOperationException">When <paramref name="item"/> is not found in the inventory</exception>
-        public virtual T Get(T item)
-        {
-            if (item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            for (int index = 0; index < this.Size; index++)
-            {
-                if (this.slots[index].Contains(item))
-                    return this.GetItems(index)[0];
-            }
-
-            throw new InvalidOperationException(StackInventoryErrors.ItemNotFound);
-        }
-        /// <inheritdoc/>
-        /// <remarks>
         /// The method fires <see cref="IStackInventory{T}.OnGet"/> when all items in an <paramref name="amount"/> from the inventory that contains <paramref name="item"/> are retrieved.
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>
         /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        public virtual T[] Get(T item, int amount)
+        public virtual T[] Get(T item, int amount = 1)
         {
             if (amount <= 0)
                 throw new ArgumentOutOfRangeException(nameof(amount));
@@ -127,7 +93,7 @@ namespace TheChest.Inventories.Containers
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="index"/> added is bigger than Inventory Size or smaller than zero</exception>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>
-        public virtual T[] Get(int index, int amount)
+        public virtual T[] Get(int index, int amount = 1)
         {
             if (index < 0 || index >= this.Size)
                 throw new ArgumentOutOfRangeException(nameof(index));
@@ -237,7 +203,7 @@ namespace TheChest.Inventories.Containers
             if (item.IsNull())
                 throw new ArgumentNullException(nameof(item));
 
-            if (this.Count(item) < amount)
+            if (this.slots.Sum(slot => slot.Count(i => i.Equals(item))) < amount)
             {
                 items = Array.Empty<T>();
                 return false;

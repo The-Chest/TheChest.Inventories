@@ -144,7 +144,7 @@ inventory.Add("Shield");
 var item = inventory.Get(0);
 
 // Check inventory
-int count = inventory.Count("Sword");
+int count = inventory.GetAll("Sword").Length;
 ```
 
 ### Working with Events

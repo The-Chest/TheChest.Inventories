@@ -17,34 +17,19 @@ namespace TheChest.Inventories.Containers.Interfaces
         event StackInventoryGetEventHandler<T> OnGet;
 
         /// <summary>
-        /// Gets an item from inside a slot index
-        /// </summary>
-        /// <param name="index">Slot's inventory to be searched</param>
-        /// <returns>Returns the item inside <paramref name="index"/> Slot</returns>
-        [Obsolete("Use Get(int index, int amount) instead. This method will be removed in future versions.")]
-        T Get(int index);
-        /// <summary>
-        /// Search an Item from inventory
-        /// </summary>
-        /// <param name="item">The item to be searched</param>
-        /// <returns>Returns the first item found</returns>
-        [Obsolete("Use Get(T item, int amount) instead. This method will be removed in future versions.")]
-        T Get(T item);
-
-        /// <summary>
         /// Search an amount of items in the inventory
         /// </summary>
         /// <param name="item">Item to be found</param>
         /// <param name="amount">Amount to be returned</param>
         /// <returns>An array with amount of items searched (or the max it can)</returns>
-        T[] Get(T item, int amount);
+        T[] Get(T item, int amount = 1);
         /// <summary>
         /// Gets an amount of items inside the Inventory Slot
         /// </summary>
         /// <param name="index">Index of the slot</param>
         /// <param name="amount">Amount of the item to be returned</param>
         /// <returns>An array with the amount of items inside the slot (or the max it can)</returns>
-        T[] Get(int index, int amount);
+        T[] Get(int index, int amount = 1);
 
         /// <summary>
         /// Returns all the items from the selected slot 
@@ -139,13 +124,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         bool TryAddAt(T[] items, int index);
 
         /// <summary>
-        /// Adds an item in a specific slot
-        /// </summary>
-        /// <param name="item">item to be added</param>
-        /// <param name="index">slot where the item will be added</param>
-        [Obsolete("Use AddAt(T[], int) instead. This method will be removed in future versions.")]
-        void AddAt(T item, int index);
-        /// <summary>
         /// Adds an array of items inside the inventory
         /// </summary>
         /// <param name="items">Array of item of the same type wich will be added to inventory</param>
@@ -217,14 +195,5 @@ namespace TheChest.Inventories.Containers.Interfaces
         T[] Clear();
         #endregion
 
-        #region Count
-        /// <summary>
-        /// Gets the amount of an item inside the inventory
-        /// </summary>
-        /// <param name="item">The item to de counted</param>
-        /// <returns>The current amount of the item in the Inventory</returns>
-        [Obsolete("Use the Count() extension method from IEnumerable<T> instead.")]
-        int Count(T item);
-        #endregion
     }
 }

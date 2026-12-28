@@ -70,25 +70,6 @@ namespace TheChest.Inventories.Containers
 
         /// <inheritdoc/>
         /// <remarks>
-        /// The method fires <see cref="OnAdd"/> event when <paramref name="item"/> is added to the slot on <paramref name="index"/> on the inventory. 
-        /// </remarks>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="index"/> is smaller than zero or bigger than the Inventory Size</exception>
-        /// <exception cref="InvalidOperationException">When the inventory is full or when the item cannot be added to the slot on <paramref name="index"/></exception>
-        public virtual void AddAt(T item, int index)
-        {
-            if (item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-            if (index < 0 || index >= this.Size)
-                throw new ArgumentOutOfRangeException(nameof(index));
-
-            if (this.slots[index].IsFull)
-                throw new InvalidOperationException(StackInventoryErrors.SlotIsFull);
-
-            this.AddItemsAt(new T[1]{ item },index);
-        }
-        /// <inheritdoc/>
-        /// <remarks>
         /// The method fires <see cref="OnAdd"/> event when <paramref name="items"/> are added to the slot on <paramref name="index"/> on the inventory. 
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="index"/> added is bigger than Slot or smaller than zero</exception>

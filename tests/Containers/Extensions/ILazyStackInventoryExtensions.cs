@@ -11,7 +11,7 @@ namespace TheChest.Inventories.Tests.Containers.Extensions
             for (int i = 0; i < amount; i++)
             {
                 var randomIndex = random.Next(0, inventory.Size);
-                inventory.Get(randomIndex);
+                inventory.Get(randomIndex, 1);
             }
         }
     }

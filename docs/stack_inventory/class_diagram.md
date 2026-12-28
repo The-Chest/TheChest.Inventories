@@ -36,7 +36,6 @@ direction TB
 	        + bool CanAddAt(T[] items, int index)
 
             + bool TryAdd(params T[] items)
-            + void AddAt(T item, int index)
             + bool TryAddAt(T item, int index)
             + void Add(params T[] items)
             - T[] AddItems(params T[] items)
@@ -44,8 +43,6 @@ direction TB
 
             + T[] Clear()
 
-            + T Get(int index)
-            + T Get(T item)
             + T[] Get(T item, int amount)
             + T[] Get(int index, int amount)
             + bool TryGet(int index, out T[] items)
@@ -54,8 +51,6 @@ direction TB
 
             + T[] GetAll(int index)
             + T[] GetAll(T item)
-
-            + int Count(T item)
 
             ~ bool CanMoveItems(int origin, int target)
             + bool CanMove(int origin, int target)
@@ -74,13 +69,10 @@ direction TB
             + bool CanAdd(params T[] items)
             + void Add(T[] items)
 
-            + bool CanReplace(T item)
             + bool CanReplace(T[] items)
             + bool TryReplace(T[] items, out T[] oldItems)
             + T[] Replace(ref T[] items)
-            + T[] Replace(ref T item)
 
-            + T Get()
             + T[] Get(int amount)
             + T[] GetAll()
             + bool CanGet(int amount)
@@ -98,13 +90,10 @@ direction TB
 	        + bool CanAddAt(T[] items, int index)
 
             + bool TryAdd(params T[] items)
-            + void AddAt(T item, int index)
             + bool TryAddAt(T item, int index)
             + void Add(params T[] items)
             + void AddAt(T[] items, int index)
 
-            + T Get(int index)
-            + T Get(T item)
             + T[] Get(T item, int amount)
             + T[] Get(int index, int amount)
             + bool TryGet(int index, out T[] items)
@@ -114,8 +103,6 @@ direction TB
             + T[] GetAll(T item)
 	        ~ T[] GetItem(T item, int amount = 1)
             
-            + int Count(T item)
-
             + T[] Clear()
 
             + bool CanMove(int origin, int target)

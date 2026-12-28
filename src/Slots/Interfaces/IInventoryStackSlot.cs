@@ -34,13 +34,6 @@ namespace TheChest.Inventories.Slots.Interfaces
         bool TryAdd(T[] items);
 
         /// <summary>
-        /// Checks if is possible to replace an item
-        /// </summary>
-        /// <param name="item">item to be checked if is possible to replace</param>
-        /// <returns>returns <see langword="true"/> if is possible to replace</returns>
-        [Obsolete("Use CanReplace(T[]) instead. This method will be removed in future versions.")]
-        bool CanReplace(T item);
-        /// <summary>
         /// Checks if is possible to replace an array of items
         /// </summary>
         /// <param name="items">array of items to be checked if is possible to replace</param>
@@ -54,13 +47,6 @@ namespace TheChest.Inventories.Slots.Interfaces
         /// <returns><see langword="true"/> if the replacement was successful; otherwise, <see langword="false"/></returns>
         bool TryReplace(T[] items, out T[] oldItems);
         /// <summary>
-        /// Replaces the items from the slot to one <paramref name="item"/>
-        /// </summary>
-        /// <param name="item">The item that will replace items from slots</param>
-        /// <returns>the old items from the slot</returns>
-        [Obsolete("Use Replace(T[]) instead. This method will be removed in future versions.")]
-        T[] Replace(T item);
-        /// <summary>
         /// Replaces the items from the slot to <paramref name="items"/>
         /// </summary>
         /// <remarks>
@@ -71,17 +57,11 @@ namespace TheChest.Inventories.Slots.Interfaces
         T[] Replace(T[] items);
 
         /// <summary>
-        /// Gets a single item from the slot
-        /// </summary>
-        /// <returns>an item from the slot</returns>
-        [Obsolete("Use Get(int) or GetAll() instead. This method will be removed in future versions.")]
-        T Get();
-        /// <summary>
         /// Gets an amount of items from the slot.
         /// </summary>
         /// <param name="amount">Amount of items to get</param>
         /// <returns>an array with the size of the param <paramref name="amount"/></returns>
-        T[] Get(int amount);
+        T[] Get(int amount = 1);
         /// <summary>
         /// Checks whether the slot contains enough items to retrieve the specified amount.
         /// </summary>

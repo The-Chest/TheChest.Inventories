@@ -82,16 +82,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         T[] Clear();
         #endregion
 
-        #region Count
-        /// <summary>
-        /// Get the amount of an <paramref name="item"/> inside the inventory
-        /// </summary>
-        /// <param name="item">Item to be search</param>
-        /// <returns>The current amount of the <paramref name="item"/> in the Inventory</returns>
-        [Obsolete("Use the Count() extension method from IEnumerable<T> instead.")]
-        int Count(T item);
-        #endregion
-
         #region Add
         /// <summary>
         /// Raised when an amount of item is added to an index

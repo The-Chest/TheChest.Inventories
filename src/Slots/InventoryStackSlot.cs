@@ -189,12 +189,11 @@ namespace TheChest.Inventories.Slots
 
         /// <summary>
         /// Gets and removes amount of items from slot.
-        /// If is bigger than <see cref="IStackSlot{T}.Amount"/> it returns the maximum amount possible.
         /// </summary>
         /// <param name="amount">Amount of items to get from slot</param>
         /// <returns>An array with the max amount possible from slot</returns>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>
-        public virtual T[] Get(int amount)
+        public virtual T[] Get(int amount = 1)
         {
             if (amount <= 0)
                 throw new ArgumentOutOfRangeException(nameof(amount));
@@ -203,17 +202,6 @@ namespace TheChest.Inventories.Slots
                 return this.GetAll();
 
             return this.GetItems(amount);
-        }
-        /// <summary>
-        /// Gets a single item from inside the slot
-        /// </summary>
-        /// <returns>an item from slot or <see langword="null"/> if <see cref="ISlot{T}.IsEmpty"/> is <see langword="true"/></returns>
-        public virtual T Get()
-        {
-            if (this.IsEmpty)
-                throw new InvalidOperationException(InventoryStackSlotErrors.EmptySlot);
-
-            return this.GetItem();
         }
         #endregion
 
@@ -250,16 +238,6 @@ namespace TheChest.Inventories.Slots
 
             return true;
         }
-        /// <inheritdoc/>
-        /// <returns><see langword="false"/> if the param <paramref name="item"/> is <see langword="null"/></returns>
-        public virtual bool CanReplace(T item)
-        {
-            if (item.IsNull())
-                return false;
-
-            return true;
-        }
-
         /// <returns><see langword="false"/> if the array is bigger than <see cref="StackSlot{T}.MaxAmount"/>, is empty or when any of the items in <paramref name="items"/> is different from the others</returns>
         /// <inheritdoc/>
         /// <exception cref="ArgumentNullException">When any of the items in <paramref name="items"/> is <see langword="null"/></exception>"
@@ -297,17 +275,6 @@ namespace TheChest.Inventories.Slots
                 throw new ArgumentException(InventoryStackSlotErrors.AddArrayWithDifferentTypes, nameof(items));
 
             return this.ReplaceItems(items);
-        }
-        /// <inheritdoc/>
-        /// <param name="item">the item that will be attempt to replace</param>
-        /// <returns><see langword="null"/> if the slot is empty. The items from inside the slot if is not empty and possible to replace. An array with <paramref name="item"/> if is not possible to replace</returns>
-        /// <exception cref="ArgumentNullException">when <paramref name="item"/> is <see langword="null"/></exception>
-        public virtual T[] Replace(T item)
-        {
-            if(item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            return this.ReplaceItems(item);
         }
         #endregion
     }

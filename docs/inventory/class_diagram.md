@@ -49,7 +49,6 @@ direction TB
 			+ bool TryReplace(T item, int index, out T oldItem)
 	        + T Replace(T item, int index)
 
-	        + int Count(T item)
         }
         class IInventorySlot~T~ {
 	        + bool CanAdd(T item)
@@ -103,7 +102,6 @@ direction TB
 			+ bool CanGet(int index)
 			+ bool CanGet(T item, int amount)
 
-	        + int Count(T item)
 			- ContainsItem(int index, T item)
 
 	        + bool CanReplace(T item, int index)

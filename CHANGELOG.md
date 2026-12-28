@@ -1,11 +1,23 @@
 # v0.22.0
 
-## What's Added
-* Private method for `Inventory` named `ContainsItem(int index, T item)` to check whether the slot at the specified index contains the specified item.
-
 ## What's Changed
 * Project is now using `TheChest.Core` v0.24.0
   * Now Inventory clases can use `Linq` extension methods since they implement the `IEnumerable<T>` interface
+
+## What's Removed
+* `Count(T item)` from `IInventory<T>`, `IStackInventory<T>`, `ILazyStackInventory<T>` and their implementations.
+* `Get()` from `IInventoryStackSlot<T>` and `InventoryStackSlot<T>`; use `Get(1)` or `GetAll()` instead.
+* `CanReplace(T item)` from `IInventoryStackSlot<T>` and `InventoryStackSlot<T>`; use `CanReplace(T[] items)` instead.
+* `Replace(T item)` from `IInventoryStackSlot<T>` and `InventoryStackSlot<T>`; use `Replace(T[] items)` instead.
+
+### `IStackInventory<T>` and `StackInventory<T>`
+* `AddAt(T item, int index)`; use `AddAt(T[] items, int index)` instead.
+* `Get(int index)`; use `Get(int index, int amount = 1)` instead.
+* `Get(T item)`; use `Get(T item, int amount = 1)` instead.
+
+### `ILazyStackInventory<T>` and `LazyStackInventory<T>`
+* `Get(int index)`; use `Get(int index, int amount)` instead.
+* `Get(T item)`; use `Get(T item, int amount)` instead.
 
 ## Known Issues
 * **The Current Architecture is not stable for the final version yet**
@@ -33,7 +45,6 @@
 ## What's Next
 * Add `TryReplace` methods to avoid throwing exceptions in some cases
 * Remove obsolete `Get` methods
-* Remove `Count` methods from `IInventory<T>`, `IStackInventory<T>` and `ILazyStackInventory<T>` since they are already implemented in the `IEnumerable<T>` interface
 * Remove methods without index reference (`Add` and `Get`) from Inventory classes
 * Interface Improvements
 * Event Handling Improvements
