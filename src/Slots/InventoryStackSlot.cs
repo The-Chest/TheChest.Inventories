@@ -276,17 +276,6 @@ namespace TheChest.Inventories.Slots
 
             return this.ReplaceItems(items);
         }
-        /// <inheritdoc/>
-        /// <param name="item">the item that will be attempt to replace</param>
-        /// <returns><see langword="null"/> if the slot is empty. The items from inside the slot if is not empty and possible to replace. An array with <paramref name="item"/> if is not possible to replace</returns>
-        /// <exception cref="ArgumentNullException">when <paramref name="item"/> is <see langword="null"/></exception>
-        public virtual T[] Replace(T item)
-        {
-            if(item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            return this.ReplaceItems(item);
-        }
         #endregion
     }
 }

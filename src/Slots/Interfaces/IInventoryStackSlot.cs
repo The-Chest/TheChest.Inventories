@@ -47,13 +47,6 @@ namespace TheChest.Inventories.Slots.Interfaces
         /// <returns><see langword="true"/> if the replacement was successful; otherwise, <see langword="false"/></returns>
         bool TryReplace(T[] items, out T[] oldItems);
         /// <summary>
-        /// Replaces the items from the slot to one <paramref name="item"/>
-        /// </summary>
-        /// <param name="item">The item that will replace items from slots</param>
-        /// <returns>the old items from the slot</returns>
-        [Obsolete("Use Replace(T[]) instead. This method will be removed in future versions.")]
-        T[] Replace(T item);
-        /// <summary>
         /// Replaces the items from the slot to <paramref name="items"/>
         /// </summary>
         /// <remarks>
