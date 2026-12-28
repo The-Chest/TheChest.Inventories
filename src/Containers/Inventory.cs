@@ -89,15 +89,7 @@ namespace TheChest.Inventories.Containers
             if (item.IsNull())
                 throw new ArgumentNullException(nameof(item));
 
-            var count = 0;
-            for (int i = 0; i < this.Size; i++)
-            {
-                if (this.ContainsItem(i, item))
-                {
-                    count++;
-                }
-            }
-            return count;
+            return this.Count(slot => slot.Contains(item));
         }
     }
 }
