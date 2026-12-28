@@ -1,8 +1,5 @@
 # v0.22.0
 
-## What's Added
-* Private method for `Inventory` named `ContainsItem(int index, T item)` to check whether the slot at the specified index contains the specified item.
-
 ## What's Changed
 * Project is now using `TheChest.Core` v0.24.0
   * Now Inventory clases can use `Linq` extension methods since they implement the `IEnumerable<T>` interface
