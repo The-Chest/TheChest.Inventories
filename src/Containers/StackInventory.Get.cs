@@ -237,7 +237,7 @@ namespace TheChest.Inventories.Containers
             if (item.IsNull())
                 throw new ArgumentNullException(nameof(item));
 
-            if (this.Count(item) < amount)
+            if (this.slots.Sum(slot => slot.Count(i => i.Equals(item))) < amount)
             {
                 items = Array.Empty<T>();
                 return false;

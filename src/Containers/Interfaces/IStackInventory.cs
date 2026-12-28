@@ -210,13 +210,5 @@ namespace TheChest.Inventories.Containers.Interfaces
         T[] Clear();
         #endregion
 
-        #region Count
-        /// <summary>
-        /// Gets the amount of an item inside the inventory
-        /// </summary>
-        /// <param name="item">The item to de counted</param>
-        /// <returns>The current amount of the item in the Inventory</returns>
-        int Count(T item);
-        #endregion
     }
 }

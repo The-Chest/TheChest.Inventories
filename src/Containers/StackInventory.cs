@@ -90,16 +90,5 @@ namespace TheChest.Inventories.Containers
             return slots;
         }
 
-        /// <inheritdoc/>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        public virtual int Count(T item)
-        {
-            if (item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            return this.Sum(
-                slot => slot.Count(i => i.Equals(item))
-            );
-        }
     }
 }
