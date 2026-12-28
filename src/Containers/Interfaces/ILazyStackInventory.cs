@@ -39,13 +39,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// <returns><see langword="true"/> if the requested amount was retrieved; otherwise, <see langword="false"/>.</returns>
         bool TryGet(T item, int amount, out T[] items);
         /// <summary>
-        /// Gets an item from inside a slot
-        /// </summary>
-        /// <param name="index">Slot's inventory to be searched</param>
-        /// <returns>Returns the item inside <paramref name="index"/> Slot</returns>
-        [Obsolete("Use Get(int, int) instead. This method will be removed in future versions.")]
-        T Get(int index);
-        /// <summary>
         /// Returns an amount of items inside the Inventory Slot
         /// </summary>
         /// <param name="index">Index of the slot</param>

@@ -16,6 +16,7 @@
 * `Get(T item)`; use `Get(T item, int amount = 1)` instead.
 
 ### `ILazyStackInventory<T>` and `LazyStackInventory<T>`
+* `Get(int index)`; use `Get(int index, int amount)` instead.
 * `Get(T item)`; use `Get(T item, int amount)` instead.
 
 ## Known Issues

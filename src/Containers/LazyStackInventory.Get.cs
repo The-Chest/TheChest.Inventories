@@ -157,21 +157,6 @@ namespace TheChest.Inventories.Containers
         }
         #endregion
 
-        /// <inheritdoc/>
-        /// <remarks>
-        /// The method fires <see cref="OnGet"/> event when an item is returned from <paramref name="index"/>.
-        /// </remarks>
-        /// <exception cref="ArgumentOutOfRangeException">When <paramref name="index"/> is bigger than <see cref="StackContainer{T}.Size"/> or smaller than zero</exception>
-        /// <exception cref="InvalidOperationException">When the slot in <paramref name="index"/> is empty</exception>
-        public virtual T Get(int index)
-        {
-            if (index < 0 || index > this.Size)
-                throw new ArgumentOutOfRangeException(nameof(index));
-            if(this.slots[index].IsEmpty)
-                throw new InvalidOperationException(LazyStackInventoryErrors.EmptySlot);
-
-            return this.GetItems(index, 1).FirstOrDefault();
-        }
         /// <summary>
         /// Gets an amount of items from the inventory
         /// </summary>
