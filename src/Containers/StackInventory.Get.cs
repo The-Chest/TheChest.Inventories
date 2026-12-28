@@ -56,21 +56,6 @@ namespace TheChest.Inventories.Containers
 
         /// <inheritdoc/>
         /// <remarks>
-        /// The method fires <see cref="IStackInventory{T}.OnGet"/> when one item from <paramref name="index"/> are retrieved.
-        /// </remarks>
-        /// <exception cref="IndexOutOfRangeException">When <paramref name="index"/> added is bigger than Slot or smaller than zero</exception>
-        /// <exception cref="InvalidOperationException">When the slot at <paramref name="index"/> is empty</exception>
-        public virtual T Get(int index)
-        {
-            if (index >= this.Size || index < 0)
-                throw new ArgumentOutOfRangeException(nameof(index));
-            if (this.slots[index].IsEmpty)
-                throw new InvalidOperationException(StackInventoryErrors.EmptySlot);
-
-            return this.GetItems(index)[0];
-        }
-        /// <inheritdoc/>
-        /// <remarks>
         /// The method fires <see cref="IStackInventory{T}.OnGet"/> when all items in an <paramref name="amount"/> from the inventory that contains <paramref name="item"/> are retrieved.
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">When <paramref name="amount"/> is zero or smaller</exception>

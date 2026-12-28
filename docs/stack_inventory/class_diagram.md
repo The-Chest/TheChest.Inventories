@@ -43,7 +43,6 @@ direction TB
 
             + T[] Clear()
 
-            + T Get(int index)
             + T[] Get(T item, int amount)
             + T[] Get(int index, int amount)
             + bool TryGet(int index, out T[] items)
@@ -98,7 +97,6 @@ direction TB
             + void Add(params T[] items)
             + void AddAt(T[] items, int index)
 
-            + T Get(int index)
             + T[] Get(T item, int amount)
             + T[] Get(int index, int amount)
             + bool TryGet(int index, out T[] items)

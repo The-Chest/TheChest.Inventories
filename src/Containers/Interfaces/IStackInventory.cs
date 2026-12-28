@@ -17,13 +17,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         event StackInventoryGetEventHandler<T> OnGet;
 
         /// <summary>
-        /// Gets an item from inside a slot index
-        /// </summary>
-        /// <param name="index">Slot's inventory to be searched</param>
-        /// <returns>Returns the item inside <paramref name="index"/> Slot</returns>
-        [Obsolete("Use Get(int index, int amount) instead. This method will be removed in future versions.")]
-        T Get(int index);
-        /// <summary>
         /// Search an amount of items in the inventory
         /// </summary>
         /// <param name="item">Item to be found</param>

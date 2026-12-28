@@ -11,6 +11,7 @@
 * `AddAt(T item, int index)` from `IStackInventory<T>` and `StackInventory<T>`; use `AddAt(T[] items, int index)` instead.
 * `Count(T item)` from `IInventory<T>`, `IStackInventory<T>`, `ILazyStackInventory<T>` and their implementations.
 * `Get(T item)` from `IStackInventory<T>` and `StackInventory<T>`; use `Get(T item, int amount)` instead.
+* `Get(int index)` from `IStackInventory<T>` and `StackInventory<T>`; use `Get(int index, int amount)` instead.
 
 ## Known Issues
 * **The Current Architecture is not stable for the final version yet**
