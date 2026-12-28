@@ -8,10 +8,12 @@
   * Now Inventory clases can use `Linq` extension methods since they implement the `IEnumerable<T>` interface
 
 ## What's Removed
-* `AddAt(T item, int index)` from `IStackInventory<T>` and `StackInventory<T>`; use `AddAt(T[] items, int index)` instead.
 * `Count(T item)` from `IInventory<T>`, `IStackInventory<T>`, `ILazyStackInventory<T>` and their implementations.
-* `Get(T item)` from `IStackInventory<T>` and `StackInventory<T>`; use `Get(T item, int amount)` instead.
-* `Get(int index)` from `IStackInventory<T>` and `StackInventory<T>`; use `Get(int index, int amount)` instead.
+
+### `IStackInventory<T>` and `StackInventory<T>`
+* `AddAt(T item, int index)`; use `AddAt(T[] items, int index)` instead.
+* `Get(int index)`; use `Get(int index, int amount = 1)` instead.
+* `Get(T item)`; use `Get(T item, int amount = 1)` instead.
 
 ## Known Issues
 * **The Current Architecture is not stable for the final version yet**
