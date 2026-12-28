@@ -53,13 +53,6 @@ namespace TheChest.Inventories.Containers.Interfaces
         /// <returns>Returns the amount of items inside the slot (or the max it can)</returns>
         T[] Get(int index, int amount);
         /// <summary>
-        /// Search an Item from inventory
-        /// </summary>
-        /// <param name="item">The item to be searched</param>
-        /// <returns>Returns the first item found</returns>
-        [Obsolete("Use Get(T, int) instead. This method will be removed in future versions.")]
-        T Get(T item);
-        /// <summary>
         /// Search an amount of items in the inventory
         /// </summary>
         /// <param name="item">Item to be founded</param>

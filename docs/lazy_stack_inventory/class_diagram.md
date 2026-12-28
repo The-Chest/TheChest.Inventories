@@ -48,7 +48,6 @@ namespace TheChest.Inventories.Containers {
         + T[] Clear()
 
         + T? Get(int index)
-        + T? Get(T item)
         + T[] Get(T item, int amount)
         + T[] Get(int index, int amount)
         + T[] GetAll(T item)
@@ -100,7 +99,6 @@ namespace TheChest.Inventories.Containers.Interfaces {
 	    + ~~event~~ OnReplace: LazyStackInventoryReplaceEventHandler~T~ 
         
         + T? Get(int index)
-        + T? Get(T item)
         + T[] Get(T item, int amount)
         + T[] GetAll(T item)
         + bool TryGet(int index, out T[] items)

@@ -172,28 +172,6 @@ namespace TheChest.Inventories.Containers
 
             return this.GetItems(index, 1).FirstOrDefault();
         }
-        /// <inheritdoc/>
-        /// <remarks>
-        /// The method fires <see cref="OnGet"/> event when <paramref name="item"/> is returned from the inventory.
-        /// </remarks>
-        /// <exception cref="ArgumentNullException">When <paramref name="item"/> is <see langword="null"/></exception>
-        /// <exception cref="InvalidOperationException">When <paramref name="item"/> is not found in any slot</exception>
-        public virtual T Get(T item)
-        {
-            if (item.IsNull())
-                throw new ArgumentNullException(nameof(item));
-
-            for (int index = 0; index < this.Size; index++)
-            {
-                var slot = this.slots[index];
-                if (!slot.IsEmpty && slot.First().Contains(item))
-                {
-                    return this.GetItems(index, 1).FirstOrDefault();
-                }
-            }
-
-            throw new InvalidOperationException(LazyStackInventoryErrors.ItemNotFound);
-        }
         /// <summary>
         /// Gets an amount of items from the inventory
         /// </summary>
