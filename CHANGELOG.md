@@ -17,6 +17,26 @@
 ## What's Changed
 * `IInventory<T>` inherits `IReadableInventory<T>` for retrieval operations and declares inventory add, move, and replace operations
 
+## Known Issues
+* **The Current Architecture is still not stable for the final version yet**
+  * The namespaces will be refactored
+* **Event system will need an improvement on creation/dispatch**
+  * The new Event API is being planned
+* `Exception`s when an Array is null are being repeated in multiple methods, it might be good to have a validation method
+* Project size is increasing and the library is not "lightweight" anymore 
+  * The project might be separated into multiple packages in the future
+  * Internal extension methods are increasing the complexity of the code and might need a refactor or be removed
+  * `StackInventory<T>` class is too complex and needs some refactors 
+* `Move` methods implementation are a bit unstable but it is working 
+  * It needs a rework
+* Slot removing methods using `System.Reflection` for value type checking and setting content to null
+ * Changes in `TheChest.Core` are needed to improve a way to set the content
+* No idea about how is the code performance...
+* TryGet for `StackInventory` and `LazyStackInventory` seems not be necessary due to the fact that the methods `Get` returns an empty array when the slot is empty, but it might be good to have a `CanGet` method to check whether items can be retrieved
+* Replace methods can throw `InvalidOperationException` when the slot is empty; the project needs a `TryReplace` method to avoid throwing exceptions in some cases
+* Some validations are duplicated through slots and inventories classes
+  * The public methods from slots will still have the validations while new methods with no validations will be added (internal only)
+
 ## What's Next
 * Add `TryReplace` methods to avoid throwing exceptions in some cases
 * Remove obsolete `Get` methods
@@ -24,7 +44,7 @@
 * Interface Improvements
 * Event Handling Improvements
 
-**Full Changelog**: https://github.com/The-Chest/TheChest.Inventories/compare/v0.21.0...v0.22.0
+**Full Changelog**: https://github.com/The-Chest/TheChest.Inventories/compare/v0.22.0...v0.23.0
 
 # v0.22.0
 
