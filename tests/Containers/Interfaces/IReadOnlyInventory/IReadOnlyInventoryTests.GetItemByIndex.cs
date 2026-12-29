@@ -3,9 +3,9 @@ using System.Linq;
 using System;
 using TheChest.Tests.Common.Extensions.Containers;
 
-namespace TheChest.Inventories.Tests.Containers.Inventory
+namespace TheChest.Inventories.Tests.Containers.Interfaces
 {
-    public partial class InventoryTests<T>
+    public partial class IReadOnlyInventoryTests<T>
     {
         [TestCase(-1)]
         [TestCase(MAX_SIZE_TEST)]

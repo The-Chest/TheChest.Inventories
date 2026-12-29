@@ -16,22 +16,22 @@ direction TB
         }
 	}
 	namespace TheChest.Inventories {
-        class IInventory~T~ {
-	        + ~~event~~ OnGet: InventoryGetEventHandler~T~ 
-	        + ~~event~~ OnAdd: InventoryAddEventHandler~T~ 
-	        + ~~event~~ OnMove: InventoryMoveEventHandler~T~ 
-	        + ~~event~~ OnReplace: InventoryReplaceEventHandler~T~ 
-
-	        + T[] GetAll(T item)
-	        + T Get(int index)
-	        + T Get(T item)
-	        + T[] Get(T item, int amount)
+		class IReadOnlyInventory~T~ {
+			+ ~~event~~ OnGet: InventoryGetEventHandler~T~
+			+ T[] GetAll(T item)
+			+ T Get(int index)
+			+ T Get(T item)
+			+ T[] Get(T item, int amount)
 			+ bool TryGet(int index, out T item)
 			+ bool TryGet(T item, int amount, out T[] items)
 			+ bool CanGet(int index)
 			+ bool CanGet(T item, int amount)
-
-	        + T[] Clear()
+			+ T[] Clear()
+		}
+		class IInventory~T~ {
+			+ ~~event~~ OnAdd: InventoryAddEventHandler~T~
+			+ ~~event~~ OnMove: InventoryMoveEventHandler~T~
+			+ ~~event~~ OnReplace: InventoryReplaceEventHandler~T~
 
 			+ bool TryAdd(params T[] items)
 	        + bool CanAdd(params T[] items)
@@ -120,13 +120,15 @@ direction TB
 	}
 
 	<<abstract>> Container
+	<<interface>> IReadOnlyInventory
 	<<interface>> IInventory
 	<<interface>> IInventorySlot
 	<<interface>> IInteractiveContainer
 
-    Inventory --|> Container
-    Inventory ..|> IInventory
-    Inventory ..|> IInteractiveContainer
+	Inventory --|> Container
+	Inventory ..|> IInventory
+	IInventory --|> IReadOnlyInventory
+	Inventory ..|> IInteractiveContainer
     IInventorySlot ..* Inventory
 ```
 

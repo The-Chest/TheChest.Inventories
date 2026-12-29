@@ -14,7 +14,7 @@ using TheChest.Tests.Common.Extensions.Slots;
 
 namespace TheChest.Inventories.Tests.Containers.Factories
 {
-    public class InventoryFactory<Inventory, Item> : IInventoryFactory<Item>
+    public class InventoryFactory<Inventory, Item> : IInventoryFactory<Item>, IReadOnlyInventoryFactory<Item>
         where Inventory : Inventory<Item>
     {
         private readonly IInventorySlotFactory<Item> slotFactory;
@@ -101,5 +101,13 @@ namespace TheChest.Inventories.Tests.Containers.Factories
 
             return (IInventory<Item>)inventory!;
         }
+
+        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.EmptyContainer(int size) => this.EmptyContainer(size);
+
+        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.FullContainer(int size, Item item) => this.FullContainer(size, item);
+
+        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.ShuffledItemContainer(int size, Item item) => this.ShuffledItemContainer(size, item);
+
+        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.ShuffledItemsContainer(int size, params Item[] items) => this.ShuffledItemsContainer(size, items);
     }
 }
