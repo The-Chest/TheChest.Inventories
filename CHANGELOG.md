@@ -1,16 +1,21 @@
 # v0.23.0
 
 ## What's New
-* 
+* Inventories
+  * `IReadableInventory<T>` provides inventory retrieval operations
+    * `OnGet` - Event raised when items are retrieved
+    * `TryGet(int index, out T item)` - Tries to retrieve the item at an index without throwing when unavailable
+    * `TryGet(T item, int amount, out T[] items)` - Tries to retrieve the requested matching items without throwing when unavailable
+    * `CanGet(int index)` - Checks whether an item can be retrieved from an index
+    * `CanGet(T item, int amount)` - Checks whether the requested amount of a matching item can be retrieved
+    * `Get(int index)` - Retrieves the item at an index
+    * `Get(T item)` - Retrieves the first matching item
+    * `Get(T item, int amount)` - Retrieves up to the requested amount of matching items
+    * `GetAll(T item)` - Retrieves all matching items
+    * `Clear()` - Retrieves and removes every item
 
 ## What's Changed
-* 
-
-## What's Fixed
-* 
-
-## What's Removed
-* 
+* `IInventory<T>` inherits `IReadableInventory<T>` for retrieval operations and declares inventory add, move, and replace operations
 
 ## What's Next
 * Add `TryReplace` methods to avoid throwing exceptions in some cases

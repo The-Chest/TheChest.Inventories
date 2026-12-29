@@ -6,7 +6,7 @@ namespace TheChest.Inventories.Containers.Interfaces
     /// Inventory Interface with add and get methods
     /// </summary>
     /// <typeparam name="T">An item type</typeparam>
-    public interface IInventory<T> : IReadOnlyInventory<T>
+    public interface IInventory<T> : IReadableInventory<T>
     {
         #region Add
         /// <summary>

@@ -14,7 +14,7 @@ using TheChest.Tests.Common.Extensions.Slots;
 
 namespace TheChest.Inventories.Tests.Containers.Factories
 {
-    public class InventoryFactory<Inventory, Item> : IInventoryFactory<Item>, IReadOnlyInventoryFactory<Item>
+    public class InventoryFactory<Inventory, Item> : IInventoryFactory<Item>, IReadableInventoryFactory<Item>
         where Inventory : Inventory<Item>
     {
         private readonly IInventorySlotFactory<Item> slotFactory;
@@ -102,12 +102,12 @@ namespace TheChest.Inventories.Tests.Containers.Factories
             return (IInventory<Item>)inventory!;
         }
 
-        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.EmptyContainer(int size) => this.EmptyContainer(size);
+        IReadableInventory<Item> IReadableInventoryFactory<Item>.EmptyContainer(int size) => this.EmptyContainer(size);
 
-        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.FullContainer(int size, Item item) => this.FullContainer(size, item);
+        IReadableInventory<Item> IReadableInventoryFactory<Item>.FullContainer(int size, Item item) => this.FullContainer(size, item);
 
-        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.ShuffledItemContainer(int size, Item item) => this.ShuffledItemContainer(size, item);
+        IReadableInventory<Item> IReadableInventoryFactory<Item>.ShuffledItemContainer(int size, Item item) => this.ShuffledItemContainer(size, item);
 
-        IReadOnlyInventory<Item> IReadOnlyInventoryFactory<Item>.ShuffledItemsContainer(int size, params Item[] items) => this.ShuffledItemsContainer(size, items);
+        IReadableInventory<Item> IReadableInventoryFactory<Item>.ShuffledItemsContainer(int size, params Item[] items) => this.ShuffledItemsContainer(size, items);
     }
 }

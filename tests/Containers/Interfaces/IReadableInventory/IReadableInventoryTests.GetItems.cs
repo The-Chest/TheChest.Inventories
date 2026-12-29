@@ -5,7 +5,7 @@ using TheChest.Tests.Common.Attributes;
 ﻿
 namespace TheChest.Inventories.Tests.Containers.Interfaces
 {
-    public partial class IReadOnlyInventoryTests<T>
+    public partial class IReadableInventoryTests<T>
     {
         [TestCase(0)]
         [TestCase(-1)]

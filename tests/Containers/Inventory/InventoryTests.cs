@@ -17,7 +17,7 @@ namespace TheChest.Inventories.Tests.Containers.Inventory
     [TestFixture(typeof(TestItem))]
     [TestFixture(typeof(TestEnumItem))]
     [TestFixture(typeof(TestStructItem))]
-    public partial class InventoryTests<T> : IReadOnlyInventoryTests<T>
+    public partial class InventoryTests<T> : IReadableInventoryTests<T>
     {
         protected readonly IInventoryFactory<T> inventoryFactory;
 
@@ -26,7 +26,7 @@ namespace TheChest.Inventories.Tests.Containers.Inventory
             configure
                 .Register<IInventorySlotFactory<T>, InventorySlotFactory<InventorySlot<T>, T>>()
                 .Register<IInventoryFactory<T>, InventoryFactory<Inventory<T>, T>>()
-                .Register<IReadOnlyInventoryFactory<T>, InventoryFactory<Inventory<T>, T>>();
+                .Register<IReadableInventoryFactory<T>, InventoryFactory<Inventory<T>, T>>();
         })
         {
             this.inventoryFactory = this.configurations.Resolve<IInventoryFactory<T>>();

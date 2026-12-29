@@ -16,7 +16,7 @@ direction TB
         }
 	}
 	namespace TheChest.Inventories {
-		class IReadOnlyInventory~T~ {
+		class IReadableInventory~T~ {
 			+ ~~event~~ OnGet: InventoryGetEventHandler~T~
 			+ T[] GetAll(T item)
 			+ T Get(int index)
@@ -120,14 +120,14 @@ direction TB
 	}
 
 	<<abstract>> Container
-	<<interface>> IReadOnlyInventory
+	<<interface>> IReadableInventory
 	<<interface>> IInventory
 	<<interface>> IInventorySlot
 	<<interface>> IInteractiveContainer
 
 	Inventory --|> Container
 	Inventory ..|> IInventory
-	IInventory --|> IReadOnlyInventory
+	IInventory --|> IReadableInventory
 	Inventory ..|> IInteractiveContainer
     IInventorySlot ..* Inventory
 ```

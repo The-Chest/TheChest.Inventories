@@ -5,7 +5,7 @@ using TheChest.Tests.Common.Extensions.Containers;
 
 namespace TheChest.Inventories.Tests.Containers.Interfaces
 {
-    public partial class IReadOnlyInventoryTests<T>
+    public partial class IReadableInventoryTests<T>
     {
         [TestCase(-1)]
         [TestCase(MAX_SIZE_TEST)]

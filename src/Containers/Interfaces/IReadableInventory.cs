@@ -7,7 +7,7 @@ namespace TheChest.Inventories.Containers.Interfaces
     /// Defines read operations for an inventory container.
     /// </summary>
     /// <typeparam name="T">The type of items stored in the inventory.</typeparam>
-    public interface IReadOnlyInventory<T> : IContainer<T>
+    public interface IReadableInventory<T> : IContainer<T>
     {
         /// <summary>
         /// Raised when an amount of item is requested from an index of the inventory
