@@ -1,7 +1,7 @@
 ﻿using TheChest.Core.Containers.Interfaces;
 using TheChest.Inventories.Containers.Events;
 
-namespace TheChest.Inventories.Containers.Interfaces
+namespace TheChest.Inventories.Containers.Interfaces.InventoryInternals
 {
     /// <summary>
     /// Defines read operations for an inventory container.
