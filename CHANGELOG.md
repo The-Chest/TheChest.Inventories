@@ -1,3 +1,26 @@
+# v0.23.0
+
+## What's New
+* 
+
+## What's Changed
+* 
+
+## What's Fixed
+* 
+
+## What's Removed
+* 
+
+## What's Next
+* Add `TryReplace` methods to avoid throwing exceptions in some cases
+* Remove obsolete `Get` methods
+* Remove methods without index reference (`Add` and `Get`) from Inventory classes
+* Interface Improvements
+* Event Handling Improvements
+
+**Full Changelog**: https://github.com/The-Chest/TheChest.Inventories/compare/v0.21.0...v0.22.0
+
 # v0.22.0
 
 ## What's Changed
