@@ -2,7 +2,6 @@
 
 using TheChest.Inventories.Containers;
 using TheChest.Inventories.Containers.Interfaces;
-
 using TheChest.Inventories.Slots.Interfaces;
 
 using TheChest.Inventories.Tests.Containers.Interfaces.Factories;
@@ -14,7 +13,7 @@ using TheChest.Tests.Common.Extensions.Slots;
 
 namespace TheChest.Inventories.Tests.Containers.Factories
 {
-    public class InventoryFactory<Inventory, Item> : IInventoryFactory<Item>, IReadableInventoryFactory<Item>
+    public class InventoryFactory<Inventory, Item> : IInventoryFactory<Item>
         where Inventory : Inventory<Item>
     {
         private readonly IInventorySlotFactory<Item> slotFactory;
@@ -101,13 +100,5 @@ namespace TheChest.Inventories.Tests.Containers.Factories
 
             return (IInventory<Item>)inventory!;
         }
-
-        IReadableInventory<Item> IReadableInventoryFactory<Item>.EmptyContainer(int size) => this.EmptyContainer(size);
-
-        IReadableInventory<Item> IReadableInventoryFactory<Item>.FullContainer(int size, Item item) => this.FullContainer(size, item);
-
-        IReadableInventory<Item> IReadableInventoryFactory<Item>.ShuffledItemContainer(int size, Item item) => this.ShuffledItemContainer(size, item);
-
-        IReadableInventory<Item> IReadableInventoryFactory<Item>.ShuffledItemsContainer(int size, params Item[] items) => this.ShuffledItemsContainer(size, items);
     }
 }

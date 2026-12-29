@@ -1,6 +1,5 @@
-﻿using NUnit.Framework;
-using System.Linq;
-using System;
+﻿using System.Linq;
+
 using TheChest.Tests.Common.Attributes;
 using TheChest.Tests.Common.Extensions.Containers;
 

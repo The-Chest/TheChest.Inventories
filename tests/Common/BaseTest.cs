@@ -19,6 +19,10 @@ namespace TheChest.Tests.Common
         /// Random instance for generating test values.
         /// </summary>
         protected readonly Random random;
+        /// <summary>
+        /// The factory used to create inventory items.
+        /// </summary>
+        protected readonly IItemFactory<T> itemFactory;
 
         /// <summary>
         /// Initializes a new instance of <see cref="BaseTest{T}"/>.
@@ -39,6 +43,7 @@ namespace TheChest.Tests.Common
             }
 
             this.random = new Random();
+            this.itemFactory = this.configurations.Resolve<IItemFactory<T>>();
         }
     }
 }

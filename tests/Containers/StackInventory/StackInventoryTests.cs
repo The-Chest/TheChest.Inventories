@@ -21,7 +21,6 @@ namespace TheChest.Inventories.Tests.Containers.StackInventory
     public partial class StackInventoryTests<T> : BaseTest<T>
     {
         protected readonly IStackInventoryFactory<T> inventoryFactory;
-        protected readonly IItemFactory<T> itemFactory;
 
         protected const int MIN_SIZE_TEST = 10;
         protected const int MAX_SIZE_TEST = 20;
@@ -37,7 +36,6 @@ namespace TheChest.Inventories.Tests.Containers.StackInventory
         }) {
 
             this.inventoryFactory = this.configurations.Resolve<IStackInventoryFactory<T>>();
-            this.itemFactory = this.configurations.Resolve<IItemFactory<T>>();
         }
 
         protected (int size, int stackSize) GenerateRandomSizeAndStackSize() =>
